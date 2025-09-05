@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Supabase Database Test</title>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+    <h1>Supabase Database Test</h1>
+    <div id="results"></div>
+    
+    <script>
+        // Initialize Supabase client
+        const supabaseUrl = 'https://ifrqbxhrfxbgjywpgnkq.supabase.co'
+        const supabaseKey = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImlmcnFieGhyZnhiZ2p5d3BnbmtxIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NTY3OTU0ODIsImV4cCI6MjA3MjM3MTQ4Mn0.TPlaW2PJ34UK_nrl9qeSsUl29FAvq3FG07D_4eecylU'
+        const supabase = window.supabase.createClient(supabaseUrl, supabaseKey)
+        
+        const resultsDiv = document.getElementById('results')
+        
+        function log(message, isError = false) {
+            const p = document.createElement('p')
+            p.textContent = message
+            p.style.color = isError ? 'red' : 'green'
+            resultsDiv.appendChild(p)
+            console.log(message)
+        }
+        
+        async function testTables() {
+            log('🔍 Testing Supabase database tables...')
+            
+            // Test projects table
+            try {
+                const { data, error } = await supabase
+                    .from('projects')
+                    .select('*')
+                    .limit(1)
+                
+                if (error) {
+                    log('❌ Projects table: ' + error.message, true)
+                } else {
+                    log('✅ Projects table exists and is accessible')
+                }
+            } catch (err) {
+                log('❌ Projects table error: ' + err.message, true)
+            }
+            
+            // Test storyboards table
+            try {
+                const { data, error } = await supabase
+                    .from('storyboards')
+                    .select('*')
+                    .limit(1)
+                
+                if (error) {
+                    log('❌ Storyboards table: ' + error.message, true)
+                } else {
+                    log('✅ Storyboards table exists and is accessible')
+                }
+            } catch (err) {
+                log('❌ Storyboards table error: ' + err.message, true)
+            }
+            
+            // Test scenes table
+            try {
+                const { data, error } = await supabase
+                    .from('scenes')
+                    .select('*')
+                    .limit(1)
+                
+                if (error) {
+                    log('❌ Scenes table: ' + error.message, true)
+                } else {
+                    log('✅ Scenes table exists and is accessible')
+                }
+            } catch (err) {
+                log('❌ Scenes table error: ' + err.message, true)
+            }
+            
+            log('✨ Test completed!')
+        }
+        
+        // Run test when page loads
+        testTables()
+    </script>
+</body>
+</html>
