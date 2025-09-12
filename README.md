@@ -47,8 +47,8 @@ A powerful AI-powered storyboard generation application that transforms scripts 
 
 1. **Clone the repository**
    ```bash
-   git clone https://github.com/yourusername/cini-storyboard-generator.git
-   cd cini-storyboard-generator
+   git clone https://github.com/yourusername/scenecraft.git
+   cd scenecraft
    ```
 
 2. **Install Frontend Dependencies**
